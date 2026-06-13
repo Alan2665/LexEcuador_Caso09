@@ -1,0 +1,1 @@
+package com.lexecuador.repository; import com.lexecuador.entity.Cliente; import org.springframework.data.jpa.repository.JpaRepository; public interface ClienteRepository extends JpaRepository<Cliente,Long>{}

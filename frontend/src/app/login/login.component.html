@@ -1,0 +1,22 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand-mark">LE</div>
+    <p class="eyebrow">Consultora Jurídica</p>
+    <h1>LexEcuador</h1>
+    <p class="subtitle">Acceso seguro para clientes y abogados.</p>
+
+    <div class="demo-users">
+      <span>Cliente: <strong>cliente1 / 123456</strong></span>
+      <span>Abogado: <strong>abogado1 / 123456</strong></span>
+    </div>
+
+    <label>Usuario</label>
+    <input [(ngModel)]="username" placeholder="cliente1 o abogado1">
+
+    <label>Contraseña</label>
+    <input [(ngModel)]="password" type="password" placeholder="123456">
+
+    <button class="btn full" (click)="ingresar()">Ingresar</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+</div>

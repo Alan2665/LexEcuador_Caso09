@@ -1,0 +1,3 @@
+package com.lexecuador.controller;
+import com.lexecuador.entity.*;import com.lexecuador.repository.*;import org.springframework.security.access.prepost.PreAuthorize;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/procesos") @CrossOrigin("http://localhost:4200") public class ProcesoController{ private final ProcesoRepository repo; public ProcesoController(ProcesoRepository repo){this.repo=repo;} @GetMapping("/cliente/{id}") public List<Proceso> porCliente(@PathVariable Long id){return repo.findByClienteId(id);} @GetMapping("/abogado/{id}") public List<Proceso> porAbogado(@PathVariable Long id){return repo.findByAbogadoId(id);} }

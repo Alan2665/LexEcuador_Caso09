@@ -1,0 +1,11 @@
+INSERT INTO abogado(id,nombre,matricula_foro,especialidad,email) VALUES (1,'Dra. Ana Torres','FORO-001','Derecho Corporativo','ana@lexecuador.com') ON CONFLICT DO NOTHING;
+INSERT INTO abogado(id,nombre,matricula_foro,especialidad,email) VALUES (2,'Dr. Carlos Ruiz','FORO-002','Derecho Civil','carlos@lexecuador.com') ON CONFLICT DO NOTHING;
+INSERT INTO cliente(id,nombre,ruc_cedula,tipo_persona,contacto_principal,email) VALUES (1,'Textiles Andinos S.A.','1790012345001','Jurídica','María López','cliente1@empresa.com') ON CONFLICT DO NOTHING;
+INSERT INTO cliente(id,nombre,ruc_cedula,tipo_persona,contacto_principal,email) VALUES (2,'Juan Pérez','1712345678','Natural','Juan Pérez','juan@email.com') ON CONFLICT DO NOTHING;
+INSERT INTO proceso(id,numero_juicio,materia,juzgado,estado,fecha_inicio,cliente_id,abogado_id) VALUES (1,'17230-2026-00001','Civil','Unidad Judicial Civil Quito','En trámite','2026-01-10',1,1) ON CONFLICT DO NOTHING;
+INSERT INTO proceso(id,numero_juicio,materia,juzgado,estado,fecha_inicio,cliente_id,abogado_id) VALUES (2,'17230-2026-00002','Corporativo','Sala Mercantil Pichincha','Audiencia convocada','2026-02-05',1,1) ON CONFLICT DO NOTHING;
+INSERT INTO proceso(id,numero_juicio,materia,juzgado,estado,fecha_inicio,cliente_id,abogado_id) VALUES (3,'17230-2026-00003','Civil','Unidad Judicial Norte','Contestación presentada','2026-03-12',2,2) ON CONFLICT DO NOTHING;
+INSERT INTO actuacion(id,fecha,descripcion,proxima_fecha,tipo_actuacion,proceso_id) VALUES (1,'2026-04-01','Presentación de demanda inicial','2026-07-01','Escrito',1) ON CONFLICT DO NOTHING;
+INSERT INTO actuacion(id,fecha,descripcion,proxima_fecha,tipo_actuacion,proceso_id) VALUES (2,'2026-05-10','Auto de calificación aceptado','2026-07-15','Providencia',1) ON CONFLICT DO NOTHING;
+INSERT INTO usuario(id,username,password,rol,referencia_id) VALUES (1,'cliente1','$2a$10$TDfSMXl5GmoBX2dmvhufHOyvHa6BrRb4f7wUGIxW66VuiPsoB7FTm','CLIENTE',1) ON CONFLICT DO NOTHING;
+INSERT INTO usuario(id,username,password,rol,referencia_id) VALUES (2,'abogado1','$2a$10$TDfSMXl5GmoBX2dmvhufHOyvHa6BrRb4f7wUGIxW66VuiPsoB7FTm','ABOGADO',1) ON CONFLICT DO NOTHING;

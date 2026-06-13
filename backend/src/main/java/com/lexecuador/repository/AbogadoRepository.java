@@ -1,0 +1,1 @@
+package com.lexecuador.repository; import com.lexecuador.entity.Abogado; import org.springframework.data.jpa.repository.JpaRepository; public interface AbogadoRepository extends JpaRepository<Abogado,Long>{}

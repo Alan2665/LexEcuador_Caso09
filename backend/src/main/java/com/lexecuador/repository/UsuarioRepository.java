@@ -1,0 +1,1 @@
+package com.lexecuador.repository; import com.lexecuador.entity.Usuario; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface UsuarioRepository extends JpaRepository<Usuario,Long>{ Optional<Usuario> findByUsername(String username); }

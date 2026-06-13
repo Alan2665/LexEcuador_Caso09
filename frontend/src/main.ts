@@ -1,0 +1,10 @@
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter, Routes } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { AppComponent } from './app/app.component';
+import { LoginComponent } from './app/login/login.component';
+import { ProcesosComponent } from './app/procesos/procesos.component';
+import { authGuard } from './app/guards/auth.guard';
+import { authInterceptor } from './app/auth/auth.interceptor';
+const routes: Routes=[{path:'login',component:LoginComponent},{path:'procesos',component:ProcesosComponent,canActivate:[authGuard]},{path:'',redirectTo:'login',pathMatch:'full'}];
+bootstrapApplication(AppComponent,{providers:[provideRouter(routes),provideHttpClient(withInterceptors([authInterceptor]))]}).catch(err=>console.error(err));

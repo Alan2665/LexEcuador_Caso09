@@ -1,0 +1,118 @@
+<div class="dashboard-shell">
+  <section class="hero-card">
+    <div>
+      <p class="eyebrow">Consultora Jurídica LexEcuador</p>
+      <h1>{{ auth.rol() === 'ABOGADO' ? 'Panel del abogado' : 'Procesos del cliente' }}</h1>
+      <p class="subtitle">
+        {{ auth.rol() === 'ABOGADO'
+          ? 'Gestión de procesos asignados y registro de actuaciones mediante SOAP.'
+          : 'Consulta segura de procesos y actuaciones mediante JWT.' }}
+      </p>
+    </div>
+
+    <div class="session-box">
+      <span>{{ auth.rol() }}</span>
+      <strong>{{ auth.referenciaId() }}</strong>
+      <button class="btn ghost" (click)="salir()">Cerrar sesión</button>
+    </div>
+  </section>
+
+  <div *ngIf="mensaje" class="alert success">{{ mensaje }}</div>
+  <div *ngIf="error" class="alert danger">{{ error }}</div>
+  <div *ngIf="cargando" class="alert info">Procesando solicitud...</div>
+
+  <section class="panel-card">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">Expedientes</p>
+        <h2>{{ auth.rol() === 'ABOGADO' ? 'Procesos asignados' : 'Mis procesos' }}</h2>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Número juicio</th>
+            <th>Materia</th>
+            <th>Juzgado</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of procesos" [class.selected-row]="seleccionado?.id === p.id">
+            <td><strong>{{ p.numeroJuicio }}</strong></td>
+            <td>{{ p.materia }}</td>
+            <td>{{ p.juzgado }}</td>
+            <td><span class="badge">{{ p.estado }}</span></td>
+            <td><button class="btn small" (click)="ver(p)">Ver actuaciones</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid" *ngIf="seleccionado">
+    <div class="panel-card">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Historial</p>
+          <h2>Actuaciones de {{ seleccionado.numeroJuicio }}</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Próxima fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of actuaciones">
+              <td>{{ a.fecha }}</td>
+              <td><span class="badge muted">{{ a.tipoActuacion }}</span></td>
+              <td>{{ a.descripcion }}</td>
+              <td>{{ a.proximaFecha }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card soap-card" *ngIf="auth.rol() === 'ABOGADO'">
+      <p class="eyebrow">Canal legacy SOAP</p>
+      <h2>Registrar actuación</h2>
+      <p class="helper">
+        Este formulario es visual, pero envía un XML SOAP real al endpoint <strong>/ws</strong>.
+      </p>
+
+      <label>Clave SOAP del abogado</label>
+      <input type="password" [(ngModel)]="claveSoap" placeholder="123456">
+
+      <label>Fecha</label>
+      <input type="date" [(ngModel)]="nueva.fecha">
+
+      <label>Tipo de actuación</label>
+      <select [(ngModel)]="nueva.tipoActuacion">
+        <option>DEMANDA</option>
+        <option>AUTO</option>
+        <option>AUDIENCIA</option>
+        <option>ESCRITO</option>
+        <option>NOTIFICACION</option>
+      </select>
+
+      <label>Descripción</label>
+      <textarea rows="4" [(ngModel)]="nueva.descripcion" placeholder="Describe la actuación procesal"></textarea>
+
+      <label>Próxima fecha</label>
+      <input type="date" [(ngModel)]="nueva.proximaFecha">
+
+      <button class="btn full" (click)="registrarActuacionSoap()">Registrar por SOAP</button>
+    </div>
+  </section>
+</div>

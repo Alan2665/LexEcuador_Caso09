@@ -1,0 +1,1 @@
+package com.lexecuador.repository; import com.lexecuador.entity.Proceso; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ProcesoRepository extends JpaRepository<Proceso,Long>{ List<Proceso> findByClienteId(Long id); List<Proceso> findByAbogadoId(Long id); }

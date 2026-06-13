@@ -1,0 +1,6 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://lexecuador.com/soap" targetNamespace="http://lexecuador.com/soap" elementFormDefault="qualified">
+  <xs:element name="loginAbogadoRequest"><xs:complexType><xs:sequence><xs:element name="username" type="xs:string"/><xs:element name="password" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="loginAbogadoResponse"><xs:complexType><xs:sequence><xs:element name="mensaje" type="xs:string"/><xs:element name="abogadoId" type="xs:long"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registrarActuacionRequest"><xs:complexType><xs:sequence><xs:element name="username" type="xs:string"/><xs:element name="password" type="xs:string"/><xs:element name="procesoId" type="xs:long"/><xs:element name="fecha" type="xs:string"/><xs:element name="descripcion" type="xs:string"/><xs:element name="proximaFecha" type="xs:string"/><xs:element name="tipoActuacion" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registrarActuacionResponse"><xs:complexType><xs:sequence><xs:element name="mensaje" type="xs:string"/><xs:element name="actuacionId" type="xs:long"/></xs:sequence></xs:complexType></xs:element>
+</xs:schema>
